@@ -1,113 +1,117 @@
+# PIA - Control Óptimo
+
+## Implementación y comparación de controladores en plantas RC de segundo orden mediante Arduino UNO y ESP32 con pantalla TFT
+
+![Arduino](https://img.shields.io/badge/Arduino-UNO-00979D?logo=arduino&logoColor=white)
+![ESP32](https://img.shields.io/badge/ESP32-Espressif-E7352C)
+![Scilab](https://img.shields.io/badge/Scilab-Simulacion-blue)
+![Control](https://img.shields.io/badge/Control-LQR%20%7C%20LQI-green)
+![FIME](https://img.shields.io/badge/UANL-FIME-006633)
+![Periodo](https://img.shields.io/badge/Periodo-2026-orange)
+
+**Universidad Autónoma de Nuevo León (UANL)**  
+**Facultad de Ingeniería Mecánica y Eléctrica (FIME)**  
+**Carrera:** Ingeniería en Electrónica y Automatización  
+**Unidad de aprendizaje:** Control Óptimo  
+**Profesor:** M. C. Miguel Cabrera Quiroz  
+**Periodo:** Agosto - Diciembre 2026  
+
+**Alumno:** Marco Alexis Sánchez Hernández  
+**Matrícula:** 1917797  
+
 ---
 
-# Parte II. Ampliación del PIA: ESP32 y pantalla TFT ILI9341
+## Índice
 
-Esta segunda implementación complementa el PIA original sin sustituirlo. En la primera parte se utiliza una planta con cuatro modos seleccionables; en la segunda se utilizan cuatro plantas independientes con control simultáneo.
+- [Descripción general](#1-descripción-general)
+- [Objetivos](#2-objetivos)
+- [Modelo matemático](#3-modelo-matemático)
+- [Controlabilidad y observabilidad](#4-controlabilidad-y-observabilidad)
+- [Condiciones de equilibrio](#5-condiciones-de-equilibrio)
+- [Parte I: Arduino UNO](#parte-i-implementación-con-arduino-uno)
+- [Parte II: ESP32 y TFT](#parte-ii-implementación-con-esp32-y-pantalla-tft)
+- [Comparación de implementaciones](#25-comparación-de-implementaciones)
+- [Limitaciones y mejoras futuras](#26-limitaciones-y-mejoras-futuras)
+- [Conclusiones generales](#29-conclusiones-generales)
+- [Autor](#autor)
 
-| Característica | Arduino UNO | ESP32 |
-|---|---|---|
-| Plantas físicas | 1 | 4 |
-| Controladores | Seleccionables | Simultáneos |
-| Pantalla | LCD 16x2 | TFT ILI9341 2.8 pulgadas |
-| Periodo nominal | 20 ms | 50 ms |
-| Actuación nominal | 0–5 V | 0–3.3 V |
-| Visualización gráfica local | No | Sí |
+---
 
-## 16. Descripción de la ampliación
+## 1. Descripción general
 
-Proyecto académico de la unidad de aprendizaje Control Óptimo, desarrollado en la Facultad de Ingeniería Mecánica y Eléctrica (FIME) de la Universidad Autónoma de Nuevo León (UANL).
+El presente Producto Integrador de Aprendizaje consiste en el diseño, simulación, implementación física y evaluación experimental de diferentes estrategias de control aplicadas a plantas eléctricas RC de segundo orden.
 
-El sistema implementa cuatro estrategias de control sobre cuatro plantas eléctricas RC de segundo orden, utilizando un ESP32 y una pantalla TFT ILI9341 de 2.8 pulgadas.
+El proyecto se divide en dos implementaciones principales.
 
-Esta implementación permite comparar simultáneamente las respuestas físicas de los cuatro controladores sin depender de una computadora para visualizar las gráficas.
+### Primera implementación: Arduino UNO
 
-Las estrategias implementadas son:
+Se desarrolló un sistema de control utilizando una planta RC de segundo orden, un Arduino UNO y una pantalla LCD de 16x2 caracteres.
 
-1. Control mediante asignación de polos.
-2. Control integral.
-3. Regulador lineal cuadrático (LQR).
+El sistema permite seleccionar individualmente cuatro estrategias de control:
+
+1. Regulador lineal cuadrático (LQR).
+2. Asignación de polos.
+3. Control con acción integral.
 4. Regulador lineal cuadrático con acción integral (LQI).
 
-### 16.1 Origen del proyecto y aportación
+Se realizaron simulaciones en Scilab y pruebas experimentales sobre el circuito físico.
 
-Esta ampliación toma como referencia el proyecto desarrollado por Gabriel González Álvarez, en el cual se implementaron cuatro estrategias de control mediante un ESP32.
+### Segunda implementación: ESP32
 
-Repositorio de referencia:
+Como ampliación del proyecto se desarrolló un sistema utilizando cuatro plantas RC independientes, un ESP32 y una pantalla TFT ILI9341 de 2.8 pulgadas.
 
-[Proyecto Control Óptimo - Gabriel González Álvarez](https://github.com/gabrielgonal-hub/Control-Optimo)
+Esta implementación permite ejecutar simultáneamente los cuatro controladores y visualizar gráficamente sus respuestas sin depender de una computadora.
 
-La aportación de esta versión consiste en incorporar una pantalla TFT ILI9341 y desarrollar una interfaz gráfica local que permite visualizar simultáneamente las cuatro respuestas del sistema.
-
-Entre las características de la ampliación se encuentran:
-
-- Visualización gráfica sin depender de una computadora.
-- Comparación simultánea de los cuatro controladores.
-- Representación de la referencia y las salidas experimentales.
-- Visualización numérica de los voltajes.
-- Control mediante pulsadores START y STOP.
-- Registro experimental mediante comunicación serial.
-- Implementación de una herramienta didáctica para la materia de Control Óptimo.
+La finalidad es comparar el comportamiento dinámico, el seguimiento de referencia y el esfuerzo de control de las diferentes estrategias.
 
 ---
 
-## 17. Objetivos
+## 2. Objetivos
 
 ### Objetivo general
 
-Implementar y comparar cuatro estrategias de control moderno sobre plantas eléctricas RC de segundo orden mediante un ESP32, incorporando una interfaz gráfica en una pantalla TFT.
+Diseñar, implementar y evaluar diferentes estrategias de control moderno aplicadas a plantas RC de segundo orden, utilizando Arduino UNO y ESP32 como plataformas de adquisición y control.
 
 ### Objetivos específicos
 
-- Implementar asignación de polos, control integral, LQR y LQI.
-- Modelar las plantas mediante ecuaciones diferenciales y espacio de estados.
-- Adquirir voltajes mediante las entradas ADC del ESP32.
-- Aplicar acciones de control mediante señales PWM.
-- Implementar observadores de estado.
-- Visualizar las cuatro salidas y la referencia en tiempo real.
-- Comparar los controladores mediante registros experimentales.
-- Evaluar el desempeño mediante un criterio cuadrático común.
+- Obtener el modelo matemático de la planta RC.
+- Representar el sistema mediante ecuaciones de estado.
+- Analizar la controlabilidad y observabilidad.
+- Diseñar controladores mediante asignación de polos.
+- Implementar controladores con acción integral.
+- Implementar los controladores LQR y LQI.
+- Realizar simulaciones mediante Scilab.
+- Implementar físicamente las plantas eléctricas.
+- Adquirir experimentalmente las variables de estado.
+- Generar acciones de control mediante PWM.
+- Evaluar diferentes indicadores de desempeño.
+- Desarrollar una interfaz gráfica mediante una pantalla TFT.
+- Comparar simultáneamente las cuatro estrategias de control.
 
 ---
 
-## 18. Materiales utilizados
+## 3. Modelo matemático
 
-| Cantidad | Componente |
-|---:|---|
-| 1 | ESP32 |
-| 1 | Pantalla TFT SPI ILI9341 de 2.8 pulgadas |
-| 12 | Resistencias de 1 MΩ |
-| 8 | Capacitores de 1 µF |
-| 1 | Potenciómetro para referencia |
-| 2 | Pulsadores START y STOP |
-| 1 | Protoboard |
-| 1 | Cable USB |
-| Varios | Cables de conexión |
+### 3.1 Planta RC de segundo orden
 
-Cada planta utiliza tres resistencias y dos capacitores.
+La planta está constituida por tres resistencias y dos capacitores.
 
-Las cuatro plantas tienen la misma topología y los mismos valores nominales de componentes.
+Los capacitores representan elementos independientes de almacenamiento de energía, por lo que el circuito cuenta con dos variables de estado.
 
----
-
-## 19. Planta RC de segundo orden
-
-Cada planta eléctrica se encuentra constituida por tres resistencias y dos capacitores.
-
-Los capacitores representan los elementos de almacenamiento de energía y permiten definir dos variables de estado independientes.
-
-### 19.1 Diagrama eléctrico
+### Diagrama eléctrico
 
 ```text
-PWM (u) --- R1 ---+--- R2 ---+--- X2 (y)
-                  |          |    |
-                 X1         C2   R3
-                  |          |    |
-                 C1          |    |
-                  |          |    |
-                 GND        GND  GND
+                 R1                R2
+PWM (u) ------/\/\/\/----+------/\/\/\/----+---- X2
+                         |                |
+                        X1                +---- R3 ---- GND
+                         |                |
+                        C1               C2
+                         |                |
+                        GND              GND
 ```
 
-### Valores de los componentes
+### Componentes nominales por planta
 
 | Componente | Valor |
 |---|---|
@@ -117,31 +121,43 @@ PWM (u) --- R1 ---+--- R2 ---+--- X2 (y)
 | C1 | 1 µF |
 | C2 | 1 µF |
 
-Las cuatro plantas son eléctricamente independientes y comparten una referencia común de tierra con el ESP32.
+### Variables del sistema
 
-En caso de utilizar capacitores polarizados, su terminal negativo debe conectarse a GND.
+| Variable | Descripción |
+|---|---|
+| x1 | Voltaje del primer capacitor |
+| x2 | Voltaje del segundo capacitor |
+| u | Voltaje promedio de actuación PWM |
+| y | Salida controlada |
+| r | Referencia deseada |
+| e | Error de seguimiento |
+| z | Integral del error |
+| t | Tiempo |
+| K | Ganancia de realimentación |
+| Ki | Ganancia integral |
+| J | Índice de desempeño |
 
----
+La salida que se desea controlar corresponde al voltaje del segundo capacitor.
 
-## 20. Modelo matemático
+$$
+y=x_2
+$$
 
-Para obtener el modelo matemático de la planta se utiliza la ley de Ohm y la ley de corrientes de Kirchhoff.
-
-La ley de Ohm se expresa como:
+### 3.2 Ley de Ohm
 
 $$
 I=\frac{V}{R}
 $$
 
-La corriente de un capacitor está definida por:
+### 3.3 Corriente de un capacitor
 
 $$
 i_C=C\frac{dv}{dt}
 $$
 
-### 20.1 Ecuación del primer nodo
+### 3.4 Aplicación de Kirchhoff en el nodo X1
 
-Aplicando la ley de corrientes de Kirchhoff en el nodo X1:
+Aplicando la ley de corrientes de Kirchhoff:
 
 $$
 \frac{u-x_1}{R_1}
@@ -151,7 +167,7 @@ $$
 C_1\dot{x}_1
 $$
 
-Despejando:
+Despejando la derivada:
 
 $$
 \dot{x}_1=
@@ -172,9 +188,7 @@ $$
 \dot{x}_1=-2x_1+x_2+u
 $$
 
-### 20.2 Ecuación del segundo nodo
-
-Aplicando la ley de corrientes de Kirchhoff en el nodo X2:
+### 3.5 Aplicación de Kirchhoff en el nodo X2
 
 $$
 \frac{x_1-x_2}{R_2}
@@ -199,35 +213,25 @@ $$
 \dot{x}_2=x_1-2x_2
 $$
 
-La salida controlada es:
+### 3.6 Ecuaciones diferenciales
+
+El modelo matemático nominal de la planta queda definido por:
+
+$$
+\dot{x}_1=-2x_1+x_2+u
+$$
+
+$$
+\dot{x}_2=x_1-2x_2
+$$
 
 $$
 y=x_2
 $$
 
-### 20.3 Significado de las variables
+Las derivadas representan la velocidad de cambio de los voltajes de los capacitores respecto al tiempo.
 
-| Variable | Descripción |
-|---|---|
-| x1 | Voltaje del primer capacitor |
-| x2 | Voltaje del segundo capacitor |
-| u | Voltaje promedio aplicado mediante PWM |
-| r | Referencia establecida mediante el potenciómetro |
-| y | Salida controlada |
-| z | Integral del error de seguimiento |
-| t | Tiempo en segundos |
-| e | Error de seguimiento |
-| K | Ganancia de realimentación |
-| Ki | Ganancia integral |
-| J | Índice de desempeño |
-
-Las derivadas de los estados representan la velocidad de cambio de los voltajes de los capacitores respecto al tiempo.
-
----
-
-## 21. Representación en espacio de estados
-
-El modelo general se representa mediante:
+### 3.7 Representación en espacio de estados
 
 $$
 \dot{x}=Ax+Bu
@@ -237,7 +241,7 @@ $$
 y=Cx+Du
 $$
 
-El vector de estados es:
+Donde:
 
 $$
 x=
@@ -246,8 +250,6 @@ x_1\\
 x_2
 \end{bmatrix}
 $$
-
-Las matrices del sistema son:
 
 $$
 A=
@@ -283,23 +285,21 @@ $$
 | A | Dinámica interna del sistema |
 | B | Influencia de la entrada de control |
 | C | Selección de la salida |
-| D | Transmisión directa entre entrada y salida |
+| D | Transmisión directa de la entrada a la salida |
 
-### 21.1 Función de transferencia
-
-La función de transferencia nominal de la planta es:
+### 3.8 Función de transferencia
 
 $$
 G(s)=C(sI-A)^{-1}B+D
 $$
 
-Por lo tanto:
+Sustituyendo las matrices:
 
 $$
 G(s)=\frac{1}{s^2+4s+3}
 $$
 
-Los polos del sistema en lazo abierto son:
+Los polos en lazo abierto son:
 
 $$
 s_1=-1
@@ -309,11 +309,15 @@ $$
 s_2=-3
 $$
 
-El sistema nominal es asintóticamente estable.
+Debido a que ambos polos se encuentran en el semiplano izquierdo, el sistema nominal continuo es asintóticamente estable.
 
-### 21.2 Controlabilidad
+---
 
-La matriz de controlabilidad está definida por:
+## 4. Controlabilidad y observabilidad
+
+### 4.1 Controlabilidad
+
+La matriz de controlabilidad se define mediante:
 
 $$
 \mathcal{C}=
@@ -332,17 +336,15 @@ $$
 \end{bmatrix}
 $$
 
-El rango de la matriz es:
-
 $$
 \operatorname{rank}(\mathcal{C})=2
 $$
 
 Por lo tanto, el sistema es completamente controlable.
 
-### 21.3 Observabilidad
+### 4.2 Observabilidad
 
-La matriz de observabilidad está definida por:
+La matriz de observabilidad se define mediante:
 
 $$
 \mathcal{O}=
@@ -362,17 +364,22 @@ $$
 \end{bmatrix}
 $$
 
-El rango de la matriz es:
-
 $$
 \operatorname{rank}(\mathcal{O})=2
 $$
 
 Por lo tanto, el sistema es completamente observable.
 
-### 21.4 Estado estacionario
+| Propiedad | Rango | Resultado |
+|---|---:|---|
+| Controlabilidad | 2 | Controlable |
+| Observabilidad | 2 | Observable |
 
-En estado estacionario las derivadas son iguales a cero:
+---
+
+## 5. Condiciones de equilibrio
+
+En estado estacionario, las derivadas de los estados son iguales a cero.
 
 $$
 \dot{x}_1=0
@@ -388,7 +395,31 @@ $$
 x_2=r
 $$
 
-Se obtienen las condiciones de equilibrio:
+De la segunda ecuación diferencial:
+
+$$
+0=x_1-2x_2
+$$
+
+Se obtiene:
+
+$$
+x_{1,eq}=2r
+$$
+
+Sustituyendo en la primera ecuación:
+
+$$
+0=-2(2r)+r+u
+$$
+
+Por lo tanto:
+
+$$
+u_{eq}=3r
+$$
+
+Las condiciones nominales de equilibrio son:
 
 $$
 x_{1,eq}=2r
@@ -402,7 +433,9 @@ $$
 u_{eq}=3r
 $$
 
-Por ejemplo, para una referencia de 0.5 V:
+### Ejemplo práctico
+
+Para una referencia de 0.50 V:
 
 | Variable | Valor teórico |
 |---|---:|
@@ -411,117 +444,68 @@ Por ejemplo, para una referencia de 0.5 V:
 | X2 | 0.50 V |
 | U | 1.50 V |
 
-Estos valores corresponden al modelo nominal en equilibrio y no necesariamente coinciden exactamente con las mediciones físicas.
+Estos valores corresponden al modelo nominal en estado estacionario.
 
 ---
 
-## 22. Controladores implementados
+# Parte I. Implementación con Arduino UNO
 
-### 22.1 Control mediante asignación de polos
+## 6. Descripción del sistema
 
-La asignación de polos permite modificar la dinámica del sistema mediante realimentación de estados.
+La primera implementación consiste en una planta RC de segundo orden controlada mediante Arduino UNO.
 
-La ley de control utilizada es:
+El microcontrolador adquiere los estados de la planta, calcula la acción de control y genera una señal PWM.
 
-$$
-u=K_pr-K_1\hat{x}_1-K_2\hat{x}_2
-$$
+Una pantalla LCD de 16x2 caracteres permite visualizar las variables del sistema.
 
-Donde:
+### 6.1 Materiales utilizados
 
-- Kp es la ganancia de compensación de referencia.
-- K1 y K2 son las ganancias de realimentación.
-- r es la referencia.
-- Los estados con sombrero representan valores estimados.
+| Cantidad | Componente |
+|---:|---|
+| 1 | Arduino UNO |
+| 3 | Resistencias de 1 MΩ |
+| 2 | Capacitores de 1 µF |
+| 1 | Resistencia de 1 kΩ |
+| 1 | Capacitor de 10 µF |
+| 1 | Pantalla LCD 1602A |
+| 1 | Potenciómetro de referencia |
+| 1 | Potenciómetro para contraste LCD |
+| 3 | Pulsadores |
+| 1 | Protoboard |
+| Varios | Cables de conexión |
 
-La dinámica en lazo cerrado con realimentación de estados está definida por:
-
-$$
-A_{LC}=A-BK
-$$
-
-Mediante la selección de las ganancias es posible modificar la ubicación de los polos del sistema.
-
-### Observador de Luenberger
-
-En esta implementación solamente se mide físicamente X2.
-
-Para obtener una estimación de los estados se utiliza un observador de Luenberger:
-
-$$
-\dot{\hat{x}}=
-A\hat{x}+Bu+L(y-C\hat{x})
-$$
-
-Donde:
-
-- A representa la dinámica de la planta.
-- B representa la influencia de la entrada.
-- L es la ganancia del observador.
-- y es la salida medida.
-- C representa la matriz de salida.
-- El término de innovación corrige la estimación mediante la diferencia entre la salida medida y estimada.
+La resistencia de 1 kΩ y el capacitor de 10 µF corresponden al filtro PWM utilizado en esta implementación.
 
 ---
 
-### 22.2 Control integral
+## 7. Controladores implementados en Arduino UNO
 
-El controlador integral incorpora un estado adicional que acumula el error de seguimiento.
+### 7.1 Control LQR
 
-El error se define como:
+El regulador lineal cuadrático permite obtener una ley de control mediante la minimización de una función de costo.
 
-$$
-e(t)=r(t)-x_2(t)
-$$
-
-El estado integral está definido por:
+Para seguimiento de referencia se consideran las desviaciones respecto al equilibrio.
 
 $$
-\dot{z}=r-x_2
+\tilde{x}=x-x_{eq}
 $$
 
 $$
-z(t)=\int_0^t(r-x_2)d\tau
+\tilde{u}=u-u_{eq}
 $$
 
-La ley de control es:
-
-$$
-u=K_iz-K_1\hat{x}_1-K_2\hat{x}_2
-$$
-
-En el programa, la integral se aproxima mediante el método de Euler:
-
-$$
-z[k+1]=z[k]+T_s(r[k]-x_2[k])
-$$
-
-La acción integral permite reducir errores persistentes de seguimiento, siempre que el sistema sea estable y no permanezca saturado.
-
-Este controlador también utiliza un observador de estados.
-
----
-
-### 22.3 Control LQR
-
-El regulador lineal cuadrático, conocido como LQR (Linear Quadratic Regulator), busca determinar una ley de control que minimice un índice de desempeño cuadrático.
-
-La función de costo nominal de regulación es:
+La función de costo está definida por:
 
 $$
 J=\int_0^\infty
-(x^TQx+u^TRu)dt
+\left(
+\tilde{x}^{T}Q\tilde{x}
++
+\tilde{u}^{T}R\tilde{u}
+\right)dt
 $$
 
-Donde:
-
-- J representa el índice de desempeño.
-- x representa el vector de estados.
-- Q representa la ponderación de los estados.
-- R representa la ponderación del esfuerzo de control.
-- u representa la entrada de control.
-
-Para el modelo nominal se consideran:
+Las matrices de ponderación utilizadas son:
 
 $$
 Q=
@@ -541,13 +525,13 @@ $$
 A^TP+PA-PBR^{-1}B^TP+Q=0
 $$
 
-Una vez obtenida la matriz P, se calcula la ganancia:
+La ganancia óptima se calcula mediante:
 
 $$
 K=R^{-1}B^TP
 $$
 
-Las ganancias de realimentación implementadas son:
+La ganancia implementada es:
 
 $$
 K_{LQR}=
@@ -556,19 +540,614 @@ K_{LQR}=
 \end{bmatrix}
 $$
 
-Para realizar seguimiento de referencia se utiliza:
+### 7.2 Asignación de polos
+
+Este método permite modificar la ubicación de los polos del sistema en lazo cerrado mediante realimentación de estados.
+
+$$
+A_{LC}=A-BK
+$$
+
+La ganancia utilizada es:
+
+$$
+K_P=
+\begin{bmatrix}
+1&1
+\end{bmatrix}
+$$
+
+### 7.3 Control con acción integral
+
+La acción integral permite reducir errores persistentes de seguimiento.
+
+$$
+e=r-x_2
+$$
+
+$$
+\dot{z}=r-x_2
+$$
+
+Las ganancias implementadas son:
+
+$$
+K_I=
+\begin{bmatrix}
+0.8&2.35
+\end{bmatrix}
+$$
+
+$$
+k_i=3
+$$
+
+### 7.4 Control LQI
+
+El controlador LQI combina el diseño cuadrático con una acción integral del error.
+
+Las ganancias implementadas son:
+
+$$
+K_{LQI}=
+\begin{bmatrix}
+0.71101988&1.17481439
+\end{bmatrix}
+$$
+
+$$
+k_i=1.41421356
+$$
+
+### 7.5 Comparación de ganancias
+
+| Controlador | K1 | K2 | Ki |
+|---|---:|---:|---:|
+| LQR | 0.4142 | 0.4142 | 0 |
+| Polos | 1.0000 | 1.0000 | 0 |
+| Integral | 0.8000 | 2.3500 | 3.0000 |
+| LQI | 0.7110 | 1.1748 | 1.4142 |
+
+### 7.6 Ley de control
+
+La ley de control implementada considera las condiciones de equilibrio.
+
+$$
+u=3r-k_1(x_1-2r)-k_2(x_2-r)+k_iI
+$$
+
+Donde:
+
+$$
+I(t)=\int_0^t(r-x_2)d\tau
+$$
+
+La acción de control se limita al intervalo de 0 a 5 V y se convierte en una señal PWM de ocho bits.
+
+---
+
+## 8. Conexiones del Arduino UNO
+
+### 8.1 Conexiones principales
+
+| Elemento | Pin Arduino |
+|---|---|
+| Salida PWM | D5 |
+| Estado X1 | A0 |
+| Estado X2 | A1 |
+| Referencia | A2 |
+| Botón START | D7 |
+| Botón STOP | D8 |
+| Botón RESET | D9 |
+
+### 8.2 Pantalla LCD 1602A
+
+| Pin LCD | Arduino |
+|---|---|
+| RS | D12 |
+| E | D11 |
+| D4 | D6 |
+| D5 | D4 |
+| D6 | D3 |
+| D7 | D2 |
+| RW | GND |
+| VSS | GND |
+| VDD | 5 V |
+| VO | Potenciómetro de contraste |
+
+Todas las conexiones deben compartir una referencia común de tierra.
+
+### 8.3 Configuración del sistema
+
+| Parámetro | Valor |
+|---|---|
+| Periodo nominal de muestreo | 20 ms |
+| Resolución ADC | 10 bits |
+| Resolución PWM | 8 bits |
+| Comunicación serial | 115200 baudios |
+| Referencia de trabajo | 0 a 1 V |
+| Actuación nominal | 0 a 5 V |
+
+---
+
+## 9. Evidencia fotográfica del prototipo Arduino UNO
+
+### 9.1 Montaje completo
+
+![Montaje completo del sistema](PIA_Control_Optimo/Fotografia/01_Montaje_Completo.jpg.jpeg)
+
+**Figura 1.** Montaje del sistema con Arduino UNO, protoboard y componentes electrónicos.
+
+### 9.2 Circuito RC de segundo orden
+
+![Circuito RC](PIA_Control_Optimo/Fotografia/02_Circuito_RC.jpg.jpeg)
+
+**Figura 2.** Implementación física de la planta RC.
+
+### 9.3 Pantalla LCD funcionando
+
+![Pantalla LCD](PIA_Control_Optimo/Fotografia/03_LCD_Funcionando.jpg.jpeg)
+
+**Figura 3.** Visualización de las variables de operación mediante la pantalla LCD.
+
+### 9.4 Implementación experimental
+
+![Implementación experimental](PIA_Control_Optimo/Fotografia/04_Implementacion.jpg.jpeg)
+
+**Figura 4.** Evidencia del prototipo utilizado durante las pruebas experimentales.
+
+---
+
+## 10. Adquisición de datos experimentales
+
+El programa de Arduino permite registrar las variables del sistema mediante comunicación serial.
+
+### Formato CSV
+
+```csv
+t_ms,modo,r,x1,x2,u,pwm
+```
+
+| Variable | Descripción |
+|---|---|
+| t_ms | Tiempo en milisegundos |
+| modo | Controlador seleccionado |
+| r | Referencia |
+| x1 | Estado intermedio |
+| x2 | Salida de la planta |
+| u | Acción de control |
+| pwm | Valor PWM |
+
+### Comandos disponibles
+
+| Comando | Función |
+|---|---|
+| 1 | Seleccionar LQR |
+| 2 | Seleccionar polos |
+| 3 | Seleccionar integral |
+| 4 | Seleccionar LQI |
+| s | Iniciar sistema |
+| x | Detener sistema |
+| z | Reiniciar sistema |
+| p | Visualización PLOT |
+| c | Registro CSV |
+
+---
+
+## 11. Simulación y procesamiento mediante Scilab
+
+Scilab fue utilizado para analizar el modelo matemático, verificar las propiedades del sistema, diseñar los controladores y procesar las señales experimentales.
+
+Las actividades realizadas incluyen:
+
+- Representación en espacio de estados.
+- Cálculo de controlabilidad.
+- Cálculo de observabilidad.
+- Diseño de ganancias de realimentación.
+- Resolución de la ecuación de Riccati.
+- Simulación de las respuestas.
+- Comparación de acciones de control.
+- Procesamiento de datos experimentales.
+- Cálculo de indicadores de desempeño.
+
+Las referencias utilizadas durante las pruebas fueron:
+
+- 0.30 V.
+- 0.50 V.
+- 0.80 V.
+
+---
+
+## 12. Resultados experimentales Arduino UNO
+
+### 12.1 Error absoluto medio (MAE)
+
+$$
+MAE=\frac{1}{N}\sum_{k=1}^{N}|e_k|
+$$
+
+| Controlador | 0.30 V | 0.50 V | 0.80 V |
+|---|---:|---:|---:|
+| LQR | 0.0505 | 0.0342 | 0.0443 |
+| Polos | 0.0326 | 0.0219 | 0.0308 |
+| Integral | **0.0244** | **0.0212** | **0.0151** |
+| LQI | 0.0276 | 0.0214 | 0.0275 |
+
+### 12.2 Raíz del error cuadrático medio (RMSE)
+
+$$
+RMSE=
+\sqrt{\frac{1}{N}\sum_{k=1}^{N}e_k^2}
+$$
+
+| Controlador | 0.30 V | 0.50 V | 0.80 V |
+|---|---:|---:|---:|
+| LQR | 0.0713 | 0.0438 | 0.0638 |
+| Polos | 0.0579 | 0.0442 | 0.0339 |
+| Integral | **0.0496** | 0.0344 | **0.0196** |
+| LQI | 0.0529 | **0.0306** | 0.0328 |
+
+### 12.3 Error estacionario estimado
+
+| Controlador | 0.30 V | 0.50 V | 0.80 V |
+|---|---:|---:|---:|
+| LQR | 0.0252 | 0.0163 | -0.0223 |
+| Polos | 0.0121 | 0.0040 | -0.0305 |
+| Integral | -0.0013 | 0.0001 | 0.0019 |
+| LQI | -0.0035 | -0.0082 | -0.0014 |
+
+Los indicadores se obtuvieron a partir de las señales experimentales procesadas mediante Scilab, utilizando ventanas de análisis y filtrado de mediana.
+
+### Interpretación
+
+- El controlador integral presentó el menor MAE en las tres referencias.
+- El controlador LQI presentó el menor RMSE para la referencia de 0.50 V.
+- Los controladores con acción integral mostraron errores estacionarios estimados pequeños.
+- Las diferencias dependen de las condiciones físicas y experimentales.
+
+---
+
+## 13. Gráficas comparativas Arduino UNO
+
+### 13.1 Comparación de respuestas X2
+
+![Comparación de respuestas X2](PIA_Control_Optimo/Graficas/Comparativo/FINAL_Comparacion_X2.png)
+
+**Figura 5.** Comparación de las respuestas experimentales de salida X2.
+
+### 13.2 Comparación de acciones de control
+
+![Comparación de acciones de control](PIA_Control_Optimo/Graficas/Comparativo/FINAL_Comparacion_Control.png)
+
+**Figura 6.** Comparación de las acciones de control aplicadas a la planta RC.
+
+### 13.3 Comparación de errores
+
+![Comparación de errores](PIA_Control_Optimo/Graficas/Comparativo/FINAL_Comparacion_Error.png)
+
+**Figura 7.** Comparación de los errores de seguimiento.
+
+El error se define como:
+
+$$
+e(t)=r(t)-x_2(t)
+$$
+
+### 13.4 Referencias experimentales alineadas
+
+![Referencias experimentales](PIA_Control_Optimo/Graficas/Comparativo/FINAL_Comparacion_Referencias.png)
+
+**Figura 8.** Referencias experimentales alineadas para los cuatro controladores.
+
+---
+
+## 14. Índice de desempeño cuadrático experimental
+
+Para comparar el comportamiento de los cuatro controladores se calculó un índice de desempeño cuadrático utilizando los registros experimentales del Arduino UNO.
+
+$$
+J=\int_{t_0}^{t_0+15}
+\left[
+(x_1-2r)^2+
+5(x_2-r)^2+
+(u-3r)^2
+\right]dt
+$$
+
+El cálculo se realizó mediante integración trapezoidal, utilizando ventanas de 15 segundos y un filtro de mediana de 11 muestras.
+
+### Resultados
+
+| Controlador | J (0.30 V) | J (0.50 V) | J (0.80 V) |
+|---|---:|---:|---:|
+| LQR | **1.04599** | **0.98149** | 1.02471 |
+| Asignación de polos | 1.28652 | 1.03305 | 0.71675 |
+| Integral | 1.96003 | 1.00845 | **0.42347** |
+| LQI | 1.45719 | 1.00288 | 0.64864 |
+
+### Análisis
+
+El controlador LQR presentó el menor costo experimental para las referencias de 0.30 V y 0.50 V.
+
+Para la referencia de 0.80 V, el controlador integral obtuvo el menor costo.
+
+Los resultados muestran que el desempeño depende de la referencia y de las condiciones experimentales.
+
+Los valores corresponden a ventanas experimentales finitas y no representan el costo teórico de horizonte infinito del diseño LQR.
+
+---
+
+## 15. Video demostrativo Arduino UNO
+
+En el siguiente video se presenta el desarrollo del PIA, incluyendo el modelo matemático, los controladores, las simulaciones y la demostración física del prototipo.
+
+[![Video demostrativo Arduino UNO](https://img.youtube.com/vi/IIXk6Os-Q8M/0.jpg)](https://www.youtube.com/watch?v=IIXk6Os-Q8M)
+
+[Ver presentación y demostración en YouTube](https://www.youtube.com/watch?v=IIXk6Os-Q8M)
+
+---
+
+# Parte II. Implementación con ESP32 y pantalla TFT
+
+## 16. Origen y aportación del proyecto
+
+Como ampliación del PIA original se desarrolló una implementación utilizando un ESP32, cuatro plantas RC independientes y una pantalla TFT ILI9341.
+
+Esta implementación toma como referencia el proyecto desarrollado por Gabriel González Álvarez, estudiante de la Facultad de Ingeniería Mecánica y Eléctrica.
+
+### Repositorio de referencia
+
+[Control Óptimo - Gabriel González Álvarez](https://github.com/gabrielgonal-hub/Control-Optimo)
+
+Del proyecto de referencia se retomaron elementos del modelo matemático, la estructura de los controladores y la implementación simultánea de las cuatro plantas.
+
+### Aportación personal
+
+La aportación de esta ampliación consiste en integrar una pantalla TFT ILI9341 de 2.8 pulgadas y desarrollar una interfaz gráfica local.
+
+Las principales características incorporadas son:
+
+- Visualización simultánea de los cuatro controladores.
+- Representación gráfica de las salidas experimentales.
+- Visualización de la referencia.
+- Identificación de los controladores mediante colores.
+- Visualización numérica de voltajes.
+- Funcionamiento sin depender de una computadora para observar las gráficas.
+- Registro experimental mediante comunicación serial.
+- Evaluación experimental de una función de costo común.
+- Desarrollo de una herramienta didáctica para Control Óptimo.
+
+---
+
+## 17. Materiales utilizados ESP32
+
+| Cantidad | Componente |
+|---:|---|
+| 1 | ESP32 |
+| 1 | Pantalla TFT ILI9341 de 2.8 pulgadas |
+| 12 | Resistencias de 1 MΩ |
+| 8 | Capacitores de 1 µF |
+| 1 | Potenciómetro |
+| 2 | Pulsadores |
+| 1 | Protoboard |
+| 1 | Cable USB |
+| Varios | Cables de conexión |
+
+Cada planta utiliza tres resistencias y dos capacitores.
+
+Las cuatro plantas tienen la misma topología y los mismos valores nominales.
+
+### Distribución de las plantas
+
+| Planta | Controlador |
+|---|---|
+| Planta 1 | Asignación de polos |
+| Planta 2 | Control integral |
+| Planta 3 | LQR |
+| Planta 4 | LQI |
+
+---
+
+## 18. Arquitectura del sistema
+
+```mermaid
+flowchart TD
+    R[Potenciometro de referencia] --> ESP[ESP32]
+    START[Boton START] --> ESP
+    STOP[Boton STOP] --> ESP
+
+    ESP --> C1[Asignacion de polos]
+    ESP --> C2[Control integral]
+    ESP --> C3[LQR]
+    ESP --> C4[LQI]
+
+    C1 --> P1[Planta RC 1]
+    C2 --> P2[Planta RC 2]
+    C3 --> P3[Planta RC 3]
+    C4 --> P4[Planta RC 4]
+
+    P1 --> ESP
+    P2 --> ESP
+    P3 --> ESP
+    P4 --> ESP
+
+    ESP --> TFT[Pantalla TFT ILI9341]
+    ESP --> CSV[Registro experimental]
+```
+
+El ESP32 realiza la adquisición de los estados, el cálculo de los controladores, la generación de señales PWM y la actualización de la interfaz gráfica.
+
+Las cuatro plantas funcionan simultáneamente y utilizan una referencia común.
+
+---
+
+## 19. Controladores implementados en ESP32
+
+Las ganancias y leyes de control de esta implementación deben distinguirse de las utilizadas en Arduino UNO.
+
+### 19.1 Asignación de polos
+
+La asignación de polos permite seleccionar la dinámica deseada del sistema mediante realimentación de estados.
+
+$$
+A_{LC}=A-BK
+$$
+
+La ley de control implementada es:
+
+$$
+u=K_pr-K_1\hat{x}_1-K_2\hat{x}_2
+$$
+
+Donde:
+
+- Kp representa la ganancia de referencia.
+- K1 y K2 representan las ganancias de realimentación.
+- r representa la referencia.
+- Los estados con sombrero representan valores estimados.
+
+En esta planta se mide físicamente X2 y se utiliza un observador para estimar los estados.
+
+### 19.2 Observador de Luenberger
+
+El observador permite estimar las variables internas del sistema utilizando el modelo matemático y la salida medida.
+
+$$
+\dot{\hat{x}}=
+A\hat{x}+Bu+L(y-C\hat{x})
+$$
+
+Donde:
+
+| Variable | Descripción |
+|---|---|
+| x estimado | Vector de estados estimados |
+| A | Matriz dinámica |
+| B | Matriz de entrada |
+| C | Matriz de salida |
+| L | Ganancia del observador |
+| y | Salida medida |
+| u | Entrada de control |
+
+El término:
+
+$$
+y-C\hat{x}
+$$
+
+representa la diferencia entre la salida medida y la salida estimada.
+
+La dinámica del error de estimación está definida por:
+
+$$
+\dot{e}_o=(A-LC)e_o
+$$
+
+El observador se utiliza en las plantas correspondientes a asignación de polos y control integral.
+
+### 19.3 Control integral
+
+El controlador integral incorpora un estado adicional para acumular el error de seguimiento.
+
+$$
+e(t)=r(t)-x_2(t)
+$$
+
+$$
+\dot{z}=r-x_2
+$$
+
+$$
+z(t)=\int_0^t(r-x_2)d\tau
+$$
+
+La ley de control es:
+
+$$
+u=K_iz-K_1\hat{x}_1-K_2\hat{x}_2
+$$
+
+La integral se aproxima numéricamente mediante el método de Euler.
+
+$$
+z[k+1]=z[k]+T_s(r[k]-x_2[k])
+$$
+
+En el firmware:
+
+```cpp
+X0_2 += Tseg * (R - Y2);
+```
+
+La acción integral permite reducir errores persistentes de seguimiento, siempre que el sistema sea estable y no permanezca saturado.
+
+### 19.4 Control LQR
+
+El regulador lineal cuadrático busca minimizar un índice de desempeño.
+
+$$
+J=\int_0^\infty
+(x^TQx+u^TRu)dt
+$$
+
+Para el diseño nominal de regulación:
+
+$$
+Q=
+\begin{bmatrix}
+1&0\\
+0&5
+\end{bmatrix}
+$$
+
+$$
+R=1
+$$
+
+La matriz Q pondera los estados y R penaliza el esfuerzo de control.
+
+La ecuación algebraica de Riccati es:
+
+$$
+A^TP+PA-PBR^{-1}B^TP+Q=0
+$$
+
+La solución nominal es:
+
+$$
+P=
+\begin{bmatrix}
+0.41421356&0.41421356\\
+0.41421356&1.41421356
+\end{bmatrix}
+$$
+
+La ganancia se obtiene mediante:
+
+$$
+K=R^{-1}B^TP
+$$
+
+Por lo tanto:
+
+$$
+K_{LQR}=
+\begin{bmatrix}
+0.41421356&0.41421356
+\end{bmatrix}
+$$
+
+Para seguimiento de referencia se utiliza una compensación adicional:
 
 $$
 u=K_pr-K_1x_1-K_2x_2
 $$
 
-A diferencia de los primeros dos controladores, en esta planta se miden físicamente los estados X1 y X2.
+En esta implementación se miden físicamente los dos estados.
 
----
+### 19.5 Control LQI
 
-### 22.4 Control LQI
-
-El regulador lineal cuadrático con acción integral, conocido como LQI (Linear Quadratic Integral), incorpora un estado integral al diseño cuadrático.
+El controlador LQI incorpora un estado integral al diseño cuadrático.
 
 El vector aumentado de estados es:
 
@@ -581,13 +1160,19 @@ x_2
 \end{bmatrix}
 $$
 
-La dinámica del estado integral es:
+Donde:
 
 $$
 \dot{z}=r-x_2
 $$
 
-La representación aumentada del sistema es:
+El modelo aumentado está definido por:
+
+$$
+\dot{x}_a=A_ax_a+B_au+E_ar
+$$
+
+Con:
 
 $$
 A_a=
@@ -616,12 +1201,6 @@ E_a=
 \end{bmatrix}
 $$
 
-Por lo tanto:
-
-$$
-\dot{x}_a=A_ax_a+B_au+E_ar
-$$
-
 La ley de control implementada es:
 
 $$
@@ -636,11 +1215,11 @@ Las ganancias cargadas en el firmware son:
 | K1 | 0.41495869 |
 | K2 | 0.41601274 |
 
-Estos valores documentan las ganancias implementadas en el programa. Su optimalidad respecto a un criterio cuadrático aumentado requiere una validación independiente.
+Estos valores corresponden a las ganancias implementadas. Su optimalidad respecto a un criterio cuadrático aumentado requiere una validación independiente.
 
-### 22.5 Comparación de los controladores
+### 19.6 Comparación de controladores
 
-| Controlador | Principio | Acción integral | Observador |
+| Controlador | Principio | Integral | Observador |
 |---|---|---|---|
 | Polos | Selección de dinámica | No | Sí |
 | Integral | Asignación de polos con integral | Sí | Sí |
@@ -649,24 +1228,24 @@ Estos valores documentan las ganancias implementadas en el programa. Su optimali
 
 ---
 
-## 23. Conexiones del ESP32
+## 20. Conexiones del ESP32
 
-### 23.1 Conexiones de las cuatro plantas
+### 20.1 Conexiones de las plantas
 
 | Controlador | PWM | X1 | X2 |
-|---|---:|---|---:|
-| Asignación de polos | GPIO 13 | Estimado | GPIO 33 |
+|---|---|---|---|
+| Polos | GPIO 13 | Estimado | GPIO 33 |
 | Integral | GPIO 14 | Estimado | GPIO 32 |
 | LQR | GPIO 27 | GPIO 35 | GPIO 34 |
 | LQI | GPIO 26 | GPIO 39 | GPIO 36 |
 
-Las cuatro plantas deben compartir tierra con el ESP32.
+Las cuatro plantas comparten tierra con el ESP32.
 
 Los nodos X1 y X2 de diferentes plantas no deben conectarse entre sí.
 
-### 23.2 Conexiones de la pantalla TFT ILI9341
+### 20.2 Pantalla TFT ILI9341
 
-La pantalla utiliza comunicación SPI.
+La pantalla utiliza el protocolo de comunicación SPI.
 
 | Pin TFT | ESP32 |
 |---|---|
@@ -680,7 +1259,9 @@ La pantalla utiliza comunicación SPI.
 | VCC | Según especificación del módulo |
 | LED | Según especificación del módulo |
 
-### 23.3 Potenciómetro
+Las conexiones correspondientes a la pantalla táctil y al lector microSD no son necesarias para el funcionamiento actual.
+
+### 20.3 Potenciómetro
 
 | Terminal | Conexión |
 |---|---|
@@ -688,22 +1269,23 @@ La pantalla utiliza comunicación SPI.
 | Terminal central | GPIO 25 |
 | Terminal 3 | GND |
 
-El potenciómetro establece una referencia común para los cuatro controladores.
+### 20.4 Pulsadores
 
-### 23.4 Pulsadores
-
-| Pulsador | Conexión | Función |
-|---|---|---|
-| START | GPIO 16 a GND | Iniciar sistema |
-| STOP | GPIO 17 a GND | Detener sistema |
+| Pulsador | Conexión |
+|---|---|
+| START | GPIO 16 a GND |
+| STOP | GPIO 17 a GND |
 
 Los pulsadores se configuran mediante resistencias internas INPUT_PULLUP.
 
-> **Importante:** No aplicar señales de 5 V directamente a las entradas del ESP32. Verificar la alimentación y retroiluminación del módulo TFT antes de realizar las conexiones.
+> [!WARNING]
+> Las entradas del ESP32 no deben recibir directamente señales de 5 V. Verificar la alimentación de la pantalla TFT según las especificaciones del módulo utilizado.
 
 ---
 
-## 24. Configuración del firmware
+## 21. Configuración y programación del ESP32
+
+### 21.1 Parámetros del firmware
 
 | Parámetro | Valor |
 |---|---|
@@ -715,57 +1297,49 @@ Los pulsadores se configuran mediante resistencias internas INPUT_PULLUP.
 | Resolución ADC | 12 bits |
 | Comunicación serial | 115200 baudios |
 | Controladores | 4 simultáneos |
-| Pantalla | TFT ILI9341 |
-| Escala gráfica | 0–0.65 V |
+| Actuación nominal | 0 a 3.3 V |
+| Escala gráfica | 0 a 0.65 V |
 
-### 24.1 Frecuencia de muestreo
-
-La frecuencia nominal de muestreo se calcula mediante:
+### 21.2 Frecuencia de muestreo
 
 $$
 f_s=\frac{1}{T_s}
 $$
 
-Considerando:
-
 $$
 T_s=0.05\text{ s}
 $$
-
-Se obtiene:
 
 $$
 f_s=20\text{ Hz}
 $$
 
-El programa tiene como objetivo ejecutar los algoritmos de control veinte veces por segundo. La frecuencia efectiva puede verse afectada por la adquisición y actualización gráfica.
+El programa tiene como objetivo ejecutar los algoritmos de control veinte veces por segundo.
 
-### 24.2 Conversión PWM
+La frecuencia efectiva puede verse afectada por las operaciones de adquisición y actualización gráfica.
 
-El ESP32 genera señales PWM con una resolución de ocho bits.
+### 21.3 Conversión PWM
 
-El intervalo digital disponible es:
+La señal PWM cuenta con una resolución de ocho bits.
 
 $$
 0\leq PWM\leq255
 $$
 
-La conversión del voltaje de control se realiza mediante:
+La conversión se realiza mediante:
 
 $$
 PWM=\operatorname{round}
 \left(
-255\frac{u}{3.3}
+\frac{u}{3.3}\times255
 \right)
 $$
 
-El voltaje promedio nominal está definido por:
+El voltaje promedio nominal es:
 
 $$
 u=3.3\frac{PWM}{255}
 $$
-
-Por ejemplo:
 
 | PWM | Voltaje promedio nominal |
 |---:|---:|
@@ -777,27 +1351,13 @@ Por ejemplo:
 
 La acción de control se limita al intervalo de 0 a 3.3 V.
 
-La salida máxima teórica de la planta en equilibrio es:
+La máxima salida nominal en equilibrio es:
 
 $$
 x_{2,max}=\frac{3.3}{3}=1.1\text{ V}
 $$
 
----
-
-## 25. Instalación de bibliotecas
-
-Para realizar la programación del ESP32 se utilizó Arduino IDE.
-
-### Software necesario
-
-- Arduino IDE.
-- Paquete de placas ESP32 de Espressif Systems.
-- Adafruit GFX Library.
-- Adafruit ILI9341.
-- Dependencias requeridas por las bibliotecas.
-
-### Bibliotecas utilizadas
+### 21.4 Bibliotecas utilizadas
 
 ```cpp
 #include <SPI.h>
@@ -806,15 +1366,41 @@ Para realizar la programación del ESP32 se utilizó Arduino IDE.
 #include <math.h>
 ```
 
-### Configuración de la pantalla
+### 21.5 Configuración de la pantalla
 
 ```cpp
 Adafruit_ILI9341 tft(15, 2, 23, 18, 4, 19);
 ```
 
-### Configuración de las salidas PWM
+### 21.6 Configuración de pines
 
 ```cpp
+#define X2_1 33
+#define X2_2 32
+
+#define X1_3 35
+#define X2_3 34
+
+#define X1_4 39
+#define X2_4 36
+
+#define REF_PIN 25
+
+#define PWM1 13
+#define PWM2 14
+#define PWM3 27
+#define PWM4 26
+
+#define BTN_ON 16
+#define BTN_OFF 17
+```
+
+### 21.7 Parámetros principales
+
+```cpp
+const unsigned long TS = 50;
+const float Tseg = 0.05f;
+
 const int PWM_FREQ = 5000;
 const int PWM_RES = 8;
 ```
@@ -826,39 +1412,49 @@ ledcAttach(pin, PWM_FREQ, PWM_RES);
 ledcWrite(pin, duty);
 ```
 
-### Procedimiento de instalación
+### 21.8 Instalación del programa
 
-1. Descargar e instalar Arduino IDE.
+1. Instalar Arduino IDE.
 2. Instalar el paquete ESP32 de Espressif Systems.
-3. Instalar las bibliotecas Adafruit GFX y Adafruit ILI9341.
-4. Abrir el archivo PIA_ESP32_TFT.ino.
-5. Seleccionar la placa ESP32 correspondiente.
-6. Seleccionar el puerto de comunicación.
-7. Verificar las conexiones eléctricas.
-8. Compilar y cargar el programa.
-9. Presionar START para iniciar el sistema.
+3. Instalar Adafruit GFX Library.
+4. Instalar Adafruit ILI9341.
+5. Instalar las dependencias requeridas.
+6. Abrir el archivo PIA_ESP32_TFT.ino.
+7. Seleccionar la placa ESP32 correspondiente.
+8. Seleccionar el puerto de comunicación.
+9. Verificar las conexiones eléctricas.
+10. Compilar y cargar el programa.
+11. Presionar START para iniciar el sistema.
+
+### Recursos oficiales
+
+- [Arduino IDE](https://www.arduino.cc/en/software)
+- [Arduino ESP32](https://docs.espressif.com/projects/arduino-esp32/en/latest/)
+- [Adafruit GFX](https://github.com/adafruit/Adafruit-GFX-Library)
+- [Adafruit ILI9341](https://github.com/adafruit/Adafruit_ILI9341)
+- [Scilab](https://www.scilab.org/)
 
 ---
 
-## 26. Interfaz gráfica TFT
+## 22. Interfaz gráfica TFT
 
-La pantalla TFT constituye la principal aportación de esta ampliación.
+La pantalla TFT ILI9341 constituye la principal aportación de esta ampliación.
 
-La interfaz gráfica permite visualizar simultáneamente las respuestas experimentales de las cuatro plantas.
+La interfaz permite visualizar simultáneamente las cuatro respuestas experimentales.
 
 ### Identificación de colores
 
 | Color | Controlador |
 |---|---|
-| Cian | Asignación de polos |
-| Amarillo | Control integral |
-| Verde | LQR |
-| Magenta | LQI |
-| Rojo | Referencia |
+| 🔵 Cian | Asignación de polos |
+| 🟡 Amarillo | Control integral |
+| 🟢 Verde | LQR |
+| 🟣 Magenta | LQI |
+| 🔴 Rojo | Referencia |
 
-La pantalla muestra:
+### Información visualizada
 
-- Referencia establecida mediante el potenciómetro.
+- Referencia establecida.
 - Salida X2 de asignación de polos.
 - Salida X2 del controlador integral.
 - Salida X2 del controlador LQR.
@@ -870,66 +1466,52 @@ La escala vertical utilizada es de 0 a 0.65 V.
 
 Esta escala corresponde únicamente a la representación gráfica y no modifica las leyes de control.
 
-### Funcionamiento general
+### 22.1 Diagrama de funcionamiento
 
 ```mermaid
 flowchart TD
-    A[Inicio] --> B[Configuracion del ESP32]
+    A[Inicio] --> B[Configurar ESP32]
     B --> C[Inicializar pantalla TFT]
     C --> D[Esperar START]
     D --> E[Leer referencia]
     E --> F[Adquirir estados]
-    F --> G[Calcular cuatro controladores]
-    G --> H[Aplicar PWM]
-    H --> I[Actualizar pantalla TFT]
-    I --> J[Enviar datos seriales]
-    J --> K{STOP presionado}
-    K -->|No| E
-    K -->|Si| L[Desactivar PWM]
-    L --> D
+    F --> G[Actualizar observadores]
+    G --> H[Calcular controladores]
+    H --> I[Aplicar PWM]
+    I --> J[Actualizar pantalla]
+    J --> K[Registrar datos]
+    K --> L{STOP presionado}
+    L -->|No| E
+    L -->|Si| M[Desactivar PWM]
+    M --> D
 ```
 
----
+### 22.2 Evidencia fotográfica ESP32
 
-## 27. Evidencia fotográfica del prototipo ESP32
-
-Las fotografías del montaje experimental documentan:
-
-- Implementación de las cuatro plantas RC.
-- Conexiones del ESP32.
-- Integración de la pantalla TFT.
-- Funcionamiento de los controladores.
-- Visualización simultánea de las respuestas.
-- Pruebas realizadas mediante cambios de referencia.
+La evidencia fotográfica corresponde al montaje de las cuatro plantas RC, el ESP32, la pantalla TFT y las pruebas experimentales.
 
 <!--
-Agregar las fotografías una vez que se encuentren
-disponibles dentro del repositorio.
-
-Ejemplo:
+Agregar las siguientes imágenes cuando estén disponibles
+dentro del repositorio:
 
 ![Montaje ESP32](PIA_ESP32_TFT/images/Montaje_ESP32.jpg)
 
-![Pantalla TFT](PIA_ESP32_TFT/images/Pantalla_TFT.jpg)
+![Circuitos RC](PIA_ESP32_TFT/images/Plantas_RC.jpg)
+
+![Pantalla TFT funcionando](PIA_ESP32_TFT/images/Pantalla_TFT.jpg)
 
 ![Pruebas experimentales](PIA_ESP32_TFT/images/Pruebas.jpg)
 -->
 
 ---
 
-## 28. Adquisición de datos experimentales
+## 23. Adquisición de datos experimentales ESP32
 
-El programa permite registrar las variables mediante comunicación serial.
+El ESP32 permite enviar las variables experimentales mediante comunicación serial.
 
-La velocidad de comunicación utilizada es:
+La velocidad utilizada es de 115200 baudios.
 
-```text
-115200 baudios
-```
-
-Cada registro comienza con el identificador DATA y contiene el tiempo, la referencia y los estados y acciones de control de las cuatro plantas.
-
-### Formato de los registros
+### Formato de registro
 
 ```csv
 DATA,time_s,R,Xe1_1,Y1,U1,Xe1_2,Y2,U2,X13,Y3,U3,X14,Y4,U4
@@ -949,20 +1531,26 @@ DATA,time_s,R,Xe1_1,Y1,U1,Xe1_2,Y2,U2,X13,Y3,U3,X14,Y4,U4
 | U2 | Acción de control integral |
 | X13 | X1 medido del LQR |
 | Y3 | Salida del LQR |
-| U3 | Acción de control del LQR |
+| U3 | Acción de control LQR |
 | X14 | X1 medido del LQI |
 | Y4 | Salida del LQI |
-| U4 | Acción de control del LQI |
+| U4 | Acción de control LQI |
 
-Los datos permiten realizar un análisis posterior de las respuestas experimentales.
+### Registro experimental analizado
+
+```text
+PIA_ESP32_20261121_222306.csv
+```
+
+Los datos fueron obtenidos mediante la implementación física de las cuatro plantas RC sobre protoboard.
 
 ---
 
-## 29. Evaluación de la función de costo
+## 24. Resultados experimentales ESP32
 
-Para comparar experimentalmente los cuatro controladores se utilizó un criterio cuadrático común.
+### 24.1 Función de costo
 
-La función de costo evaluada fue:
+Para comparar los cuatro controladores se utilizó un criterio cuadrático común.
 
 $$
 J=\int_0^{t_f}
@@ -975,10 +1563,18 @@ Donde:
 - X1 representa el primer estado.
 - X2 representa el segundo estado.
 - U representa la acción de control.
-- El factor 5 asigna una ponderación mayor al segundo estado.
-- tf representa la duración del registro.
+- El factor 5 representa la ponderación del segundo estado.
+- tf representa la duración del registro experimental.
 
-El cálculo numérico se realizó mediante integración trapezoidal.
+La función de costo considera los estados absolutos y el esfuerzo de control.
+
+### 24.2 Integración trapezoidal
+
+El costo experimental se calculó utilizando los tiempos reales del registro.
+
+$$
+q_k=x_{1,k}^2+5x_{2,k}^2+u_k^2
+$$
 
 $$
 J\approx
@@ -987,27 +1583,21 @@ J\approx
 (t_{k+1}-t_k)
 $$
 
-Donde:
-
-$$
-q_k=x_{1,k}^2+5x_{2,k}^2+u_k^2
-$$
-
-### 29.1 Características del registro experimental
+### 24.3 Características del registro
 
 | Parámetro | Resultado |
 |---|---:|
 | Número de muestras | 88 |
 | Duración del registro | 141.025 s |
-| Intervalo medio entre muestras | 1.621 s |
-| Intervalo máximo entre muestras | 1.713 s |
-| Número de controladores | 4 |
+| Intervalo medio | 1.621 s |
+| Intervalo máximo | 1.713 s |
+| Controladores evaluados | 4 |
 
-El intervalo real del registro experimental fue mayor que el periodo nominal del algoritmo de control.
+El intervalo real entre registros fue mayor que el periodo nominal del algoritmo de control.
 
-Por esta razón se utilizaron los tiempos registrados para realizar la integración numérica.
+Por esta razón se utilizaron los tiempos registrados para calcular el costo experimental.
 
-### 29.2 Resultados experimentales
+### 24.4 Resultados de la función de costo
 
 | Controlador | Costo experimental J |
 |---|---:|
@@ -1016,7 +1606,19 @@ Por esta razón se utilizaron los tiempos registrados para realizar la integraci
 | LQR | 320.575984 |
 | LQI | **140.964600** |
 
-### 29.3 Reducción relativa del costo
+### 24.5 Representación comparativa
+
+```text
+Asignacion de polos  | ###################################### 384.959
+
+Control integral     | ##################                     184.074
+
+LQR                  | ################################       320.576
+
+LQI                  | ##############                         140.965
+```
+
+### 24.6 Reducción relativa del costo
 
 Tomando como referencia el controlador de asignación de polos:
 
@@ -1031,9 +1633,9 @@ $$
 | Asignación de polos | 0.0 % |
 | Integral | 52.2 % |
 | LQR | 16.7 % |
-| LQI | 63.4 % |
+| LQI | **63.4 %** |
 
-### 29.4 Comparación de métodos de integración
+### 24.7 Verificación mediante métodos de integración
 
 | Controlador | Suma izquierda | Trapecios | Suma derecha |
 |---|---:|---:|---:|
@@ -1044,19 +1646,24 @@ $$
 
 Los tres métodos de integración conservan el mismo orden de los controladores respecto al costo experimental.
 
-### 29.5 Interpretación de resultados
+### 24.8 Interpretación
 
 El controlador LQI presentó el menor costo acumulado durante el registro experimental, seguido del controlador integral, LQR y asignación de polos.
 
-Estos resultados corresponden a mediciones obtenidas mediante el prototipo físico y no únicamente mediante simulación.
+Estos resultados corresponden a datos obtenidos mediante el prototipo físico.
 
-Sin embargo, el criterio utilizado considera los estados absolutos y el esfuerzo de control, por lo que no representa directamente el error de seguimiento.
+En las plantas de asignación de polos y control integral, X1 corresponde al estado estimado mediante el observador.
 
-El menor costo experimental no demuestra por sí solo que un controlador tenga menor sobreimpulso, menor tiempo de asentamiento o mejor seguimiento de referencia.
+En las plantas LQR y LQI, X1 corresponde a una medición física.
+
+Esta diferencia debe considerarse durante la interpretación de los resultados.
+
+> [!IMPORTANT]
+> El menor costo experimental no significa necesariamente que el controlador LQI tenga menor error de seguimiento, menor sobreimpulso o menor tiempo de asentamiento. Los resultados corresponden exclusivamente al criterio evaluado y a las condiciones del experimento.
 
 ---
 
-## 30. Comparación entre Arduino UNO y ESP32
+## 25. Comparación de implementaciones
 
 | Característica | Arduino UNO | ESP32 |
 |---|---|---|
@@ -1066,15 +1673,16 @@ El menor costo experimental no demuestra por sí solo que un controlador tenga m
 | Pantalla | LCD 16x2 | TFT ILI9341 |
 | Resolución ADC | 10 bits | 12 bits |
 | Resolución PWM | 8 bits | 8 bits |
-| Voltaje nominal de actuación | 5 V | 3.3 V |
-| Periodo nominal de control | 20 ms | 50 ms |
+| Actuación nominal | 5 V | 3.3 V |
+| Periodo nominal | 20 ms | 50 ms |
+| Observadores implementados | No | Sí |
 | Visualización gráfica local | No | Sí |
 | Comunicación serial | Sí | Sí |
-| Procesamiento experimental | Scilab | Registro y análisis numérico |
+| Implementación física | Sí | Sí |
 
 ### Diferencia entre las funciones de costo
 
-En el proyecto con Arduino UNO se utilizó una función de costo basada en las desviaciones respecto al equilibrio:
+En Arduino UNO se utilizó una función de costo basada en las desviaciones respecto al equilibrio.
 
 $$
 J_{UNO}=
@@ -1086,7 +1694,7 @@ J_{UNO}=
 \right]dt
 $$
 
-En la implementación con ESP32 se evaluó:
+En el ESP32 se utilizó una función de costo basada en los estados absolutos y el esfuerzo de control.
 
 $$
 J_{ESP32}=
@@ -1094,55 +1702,81 @@ J_{ESP32}=
 (x_1^2+5x_2^2+u^2)dt
 $$
 
-Debido a las diferencias entre los criterios y las duraciones experimentales, los valores de costo de ambos proyectos no deben compararse directamente.
+Debido a las diferencias entre los criterios y las duraciones de los registros, los valores numéricos de ambos proyectos no deben compararse directamente.
 
 ---
 
-## 31. Demostración del funcionamiento
+## 26. Limitaciones y mejoras futuras
 
-Para realizar una demostración del prototipo se recomienda:
+Durante el desarrollo experimental se identificaron diferentes aspectos que pueden mejorarse.
 
-1. Conectar el ESP32 mediante USB.
-2. Verificar el funcionamiento de la pantalla TFT.
-3. Presionar el botón START.
-4. Establecer una referencia de aproximadamente 0.2 V.
-5. Observar las cuatro respuestas.
-6. Incrementar la referencia a aproximadamente 0.5 V.
-7. Comparar el comportamiento de los controladores.
-8. Disminuir la referencia.
-9. Presionar STOP para finalizar la prueba.
-
-Se recomienda utilizar referencias dentro de la escala gráfica durante la demostración.
-
-<!--
-Agregar el enlace del video demostrativo del ESP32
-cuando se encuentre disponible en YouTube.
--->
-
----
-
-## 32. Limitaciones y mejoras futuras
-
-Durante el desarrollo experimental se identificaron aspectos que pueden mejorarse:
-
-- Verificar la temporización efectiva del lazo de control.
-- Separar la actualización gráfica de la ejecución de los controladores.
-- Implementar protección anti-windup.
-- Analizar la influencia de las tolerancias de los componentes.
-- Evaluar el efecto de la impedancia de entrada del ADC.
-- Validar las ganancias y polos implementados.
-- Incrementar la frecuencia efectiva de adquisición de datos.
-- Incorporar almacenamiento mediante tarjeta microSD.
+- Verificar la temporización efectiva del algoritmo de control.
+- Separar la actualización gráfica de los cálculos de control.
+- Implementar mecanismos anti-windup.
+- Analizar las tolerancias de los componentes.
+- Evaluar la influencia de las corrientes de fuga.
+- Analizar el efecto de la impedancia de entrada del ADC.
+- Incrementar la frecuencia efectiva de adquisición.
+- Validar las ganancias y los polos implementados.
+- Incorporar almacenamiento mediante microSD.
 - Realizar pruebas repetidas bajo condiciones equivalentes.
-- Calcular indicadores de error de seguimiento, sobreimpulso y tiempo de asentamiento.
+- Incorporar indicadores de tiempo de asentamiento.
+- Evaluar el sobreimpulso.
+- Calcular el error de seguimiento para las cuatro plantas.
+- Desarrollar una interfaz gráfica más completa.
+- Incorporar comunicación inalámbrica mediante WiFi.
 
 Estas mejoras permitirían incrementar la precisión de las mediciones y realizar una comparación experimental más completa.
 
 ---
 
-## 33. Organización del repositorio
+## 27. Demostración y presentación académica
 
-La siguiente estructura se propone para integrar ambas implementaciones dentro del mismo repositorio:
+La ampliación con ESP32 fue desarrollada como una aplicación didáctica de los conceptos estudiados durante la unidad de aprendizaje Control Óptimo.
+
+La presentación académica incluye:
+
+- Descripción del proyecto.
+- Objetivos.
+- Origen y aportación.
+- Montaje físico.
+- Modelo matemático.
+- Leyes de Kirchhoff.
+- Representación en espacio de estados.
+- Asignación de polos.
+- Observador de Luenberger.
+- Control integral.
+- Control LQR.
+- Ecuación de Riccati.
+- Control LQI.
+- Conexiones del ESP32.
+- Interfaz gráfica TFT.
+- Resultados experimentales.
+- Demostración física.
+- Conclusiones.
+
+### Procedimiento de demostración
+
+1. Conectar el ESP32 mediante USB.
+2. Verificar el funcionamiento de la pantalla TFT.
+3. Presionar START.
+4. Establecer una referencia de aproximadamente 0.2 V.
+5. Observar las cuatro respuestas.
+6. Incrementar la referencia a aproximadamente 0.5 V.
+7. Comparar el comportamiento de los controladores.
+8. Disminuir la referencia.
+9. Presionar STOP para finalizar.
+
+<!--
+Agregar aquí el enlace al video demostrativo del ESP32
+cuando se encuentre disponible en YouTube.
+-->
+
+---
+
+## 28. Organización del repositorio
+
+La siguiente estructura se propone para organizar ambas implementaciones dentro del mismo repositorio.
 
 ```text
 PIA-Control-Optimo-Arduino-UNO/
@@ -1150,86 +1784,111 @@ PIA-Control-Optimo-Arduino-UNO/
 ├── README.md
 │
 ├── PIA_Control_Optimo/
+│   │
 │   ├── Fotografia/
 │   ├── Graficas/
+│   │   └── Comparativo/
 │   ├── Codigo/
 │   ├── Scilab/
 │   └── Reporte/
 │
 └── PIA_ESP32_TFT/
+    │
     ├── PIA_ESP32_TFT.ino
     ├── docs/
     ├── images/
     └── data/
 ```
 
-La organización de la ampliación ESP32 puede adaptarse a los archivos disponibles dentro del repositorio.
+La organización de la ampliación puede adaptarse a los archivos disponibles en el repositorio.
 
----
+### Herramientas utilizadas
 
-## 34. Herramientas utilizadas en la ampliación
+#### Hardware
 
-### Hardware
-
+- Arduino UNO.
 - ESP32.
+- Pantalla LCD 1602A.
 - Pantalla TFT ILI9341.
 - Protoboard.
 - Resistencias.
 - Capacitores.
-- Potenciómetro.
+- Potenciómetros.
 - Pulsadores.
 - Multímetro.
 - Cables de conexión.
 
-### Software
+#### Software
 
 - Arduino IDE.
-- Bibliotecas Adafruit GFX e ILI9341.
 - Scilab.
-- Python para procesamiento de datos.
+- Python.
 - LaTeX.
 - Overleaf.
 - Microsoft PowerPoint.
 - GitHub.
+- Adafruit GFX Library.
+- Adafruit ILI9341.
 
 ---
 
-## 35. Conclusiones generales
+## 29. Conclusiones generales
 
-El desarrollo de ambas implementaciones permitió aplicar los conocimientos adquiridos durante la unidad de aprendizaje Control Óptimo, desde el modelado matemático hasta la implementación física de diferentes estrategias de control.
+El desarrollo del presente Producto Integrador de Aprendizaje permitió aplicar los conocimientos adquiridos durante la unidad de aprendizaje Control Óptimo, desde el modelado matemático hasta la implementación física de diferentes estrategias de control.
 
-En la primera implementación se utilizó Arduino UNO para controlar una planta RC de segundo orden mediante cuatro estrategias seleccionables.
+La primera implementación mediante Arduino UNO permitió controlar una planta RC de segundo orden utilizando cuatro estrategias seleccionables.
 
-Posteriormente, mediante el ESP32, se amplió el proyecto para ejecutar simultáneamente los cuatro controladores sobre plantas independientes.
+Las simulaciones realizadas mediante Scilab facilitaron el análisis de las propiedades del sistema y el procesamiento de los registros experimentales.
 
-La incorporación de la pantalla TFT ILI9341 permitió visualizar directamente las respuestas experimentales, facilitando la comparación de los controladores sin depender de una computadora.
+Los resultados obtenidos con Arduino UNO mostraron que el controlador integral presentó el menor error absoluto medio en las tres referencias evaluadas.
 
-Los resultados experimentales del ESP32 mostraron que el controlador LQI presentó el menor costo acumulado bajo el criterio evaluado. Sin embargo, el desempeño depende de las condiciones experimentales, las ponderaciones utilizadas y las características físicas de la planta.
+Por otra parte, el controlador LQR presentó el menor costo cuadrático experimental para las referencias de 0.30 V y 0.50 V.
 
-El proyecto permitió integrar conocimientos de electrónica, programación de microcontroladores, sistemas dinámicos, control moderno, observadores de estado y procesamiento de señales.
+Posteriormente, mediante la implementación con ESP32, se amplió el proyecto para ejecutar simultáneamente los cuatro controladores sobre plantas independientes.
 
-Además, el prototipo constituye una herramienta didáctica para comprender y demostrar experimentalmente los principios del control moderno y óptimo.
+La incorporación de la pantalla TFT ILI9341 permitió visualizar las respuestas experimentales sin depender de una computadora.
+
+En el registro experimental del ESP32, el controlador LQI presentó el menor costo acumulado bajo el criterio cuadrático evaluado.
+
+Sin embargo, los resultados no representan una comparación universal de los controladores, debido a que el desempeño depende de las condiciones experimentales, las ponderaciones utilizadas y las características físicas de las plantas.
+
+El proyecto permitió integrar conocimientos de electrónica, programación de microcontroladores, sistemas dinámicos, control moderno, observadores de estado, optimización y procesamiento de señales.
+
+Finalmente, ambas implementaciones constituyen herramientas didácticas que permiten comprender y demostrar experimentalmente los principios del control moderno y óptimo.
 
 ---
 
-## Referencias y agradecimientos
+## Referencias
 
-- González Álvarez, Gabriel. Proyecto Integrador de Aprendizaje de Control Óptimo, FIME-UANL, 2026.
 - Ogata, Katsuhiko. Ingeniería de control moderna.
 - Dorf, Richard C. y Bishop, Robert H. Sistemas de control moderno.
+- González Álvarez, Gabriel. Producto Integrador de Aprendizaje de Control Óptimo. FIME-UANL, 2026.
 - Documentación oficial de Arduino.
 - Documentación oficial de Espressif Systems.
-- Documentación de las bibliotecas Adafruit GFX e ILI9341.
+- Documentación oficial de Scilab.
+- Documentación de Adafruit GFX.
+- Documentación de Adafruit ILI9341.
+- Material académico de la unidad de aprendizaje Control Óptimo, FIME-UANL.
 
-### Repositorio de referencia
+---
 
-[Control Óptimo - Gabriel González Álvarez](https://github.com/gabrielgonal-hub/Control-Optimo)
+## Agradecimientos
 
-Se reconoce el trabajo de Gabriel González Álvarez como referencia para el modelo y la implementación simultánea de las cuatro estrategias de control.
+Se reconoce el trabajo desarrollado por Gabriel González Álvarez como referencia para la ampliación del proyecto mediante ESP32.
 
-La integración de la pantalla TFT y el desarrollo de la interfaz gráfica local constituyen la aportación de esta ampliación.
+[Repositorio original de Gabriel González Álvarez](https://github.com/gabrielgonal-hub/Control-Optimo)
 
-Antes de redistribuir código derivado, deben verificarse las condiciones de licencia del proyecto de referencia.
+La incorporación de la pantalla TFT ILI9341, el desarrollo de la interfaz gráfica local y la documentación de las pruebas experimentales de esta ampliación constituyen las aportaciones del presente trabajo.
+
+También se agradece al M. C. Miguel Cabrera Quiroz por los conocimientos impartidos durante la unidad de aprendizaje Control Óptimo.
+
+---
+
+## Uso académico
+
+Este repositorio tiene una finalidad educativa y documenta el desarrollo experimental del Producto Integrador de Aprendizaje.
+
+Antes de redistribuir código derivado del proyecto de referencia deben verificarse sus condiciones de licencia y conservarse los créditos correspondientes.
 
 ---
 
@@ -1251,9 +1910,21 @@ Antes de redistribuir código derivado, deben verificarse las condiciones de lic
 
 **Periodo académico:** Agosto - Diciembre 2026
 
+### GitHub
+
+[Marco Alexis Sánchez Hernández](https://github.com/alexissanchezhdz26-eng)
+
+### Proyecto
+
+[PIA - Control Óptimo](https://github.com/alexissanchezhdz26-eng/PIA-Control-Optimo-Arduino-UNO)
+
 ---
 
-*Proyecto Integrador de Aprendizaje — Control Óptimo — FIME UANL.*
+**Universidad Autónoma de Nuevo León**
+
+**Facultad de Ingeniería Mecánica y Eléctrica**
+
+*Producto Integrador de Aprendizaje — Control Óptimo.*
 
 *Implementación experimental mediante Arduino UNO y ESP32 con pantalla TFT ILI9341.*
 
